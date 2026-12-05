@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.38.8 — 2026-12-05
+
+PTU 5.0 al día con su nuevo build.
+
+**Cambios (PTU 5.0):**
+- **PTU actualizado al build 13359551**: todos los textos nuevos y cambiados en español (armaduras, soportes de bombas de la Starlifter, pistola Coda, misiones de entrega y de Cornerstone, recolectables de Nyx I y menús).
+- **Soportes de bombas 30xS3 de la Starlifter**: la descripción dice que llevan bombas S3, que es lo que admiten de verdad (el texto original del juego dice S5).
+- **Planos de herramientas**: el rayo tractor, las recargas médicas y el bote de reparación que dan algunas misiones de Nyx salen en su propia categoría, «Herramientas»; el lanzagranadas y el cuchillo de esas misiones, en «Armas personales».
+- La pistola Coda y la entrega de datos de uso de energía muestran ya su texto actualizado.
+
+**Estadísticas:**
+- Líneas en global.ini: 95.014 (PTU 5.0) · 91.607 (LIVE 4.10.3, sin cambios)
+
 ## v1.38.7 — 2026-11-26
 
 PTU 5.0 al día con su nuevo build: textos nuevos traducidos y planos de misión más claros.
