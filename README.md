@@ -17,7 +17,7 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 
 - **LIVE — Alpha 4.10.3** (build 13220821): parche completo en español, traducido desde su primer parche de pruebas
 - **PTU — Alpha 5.0** (build 13359551): traducido desde su primer build de pruebas
-- Última release: **v1.38.8** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
+- Última release: **v1.38.9** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
 
@@ -41,7 +41,7 @@ StarCitizen/
 Star Citizen no tiene traducción oficial completa al español. Este proyecto la construye de forma independiente sobre la base comunitaria de Thord82 y, además de traducir cada parche, **enriquece los textos con datos reales del juego**:
 
 - **Traducción completa y al día** — cada parche se traduce desde su primer build de pruebas; se restauran textos que el juego retiró pero sigue usando, se completan claves que faltan y se corrigen erratas del propio juego
-- **Misiones con toda la información**: marcador `[BP]` (siempre da planos) / `[BP]*` (condicional, con línea «Condición:») y lista «[Posibles Planos]» traducida, con la **zona hasta el planeta** de cada misión («Stanton · Zona: todo el sistema», «Zona: Hurston», «Zona: Pyro I, Monox, PYR3 L3-L5», «Zona: sistema Nyx»…) y los planos **agrupados por tipo de componente** (Armas de nave, Escudos, Radares, Armadura…), con su **probabilidad** cuando no son seguros («25 % de probabilidad»); bloque de **Reputación** al final de cada descripción (ganancia real, dónde aplica, penalización por fallo); puntos de **Escenario** en eventos dinámicos; títulos de transporte de carga compactos (rango y tipo de ruta a la vista); y marca `[!]` en sustancias ilegales
+- **Misiones con toda la información**: marcador `[BP]` (siempre da planos) / `[BP]*` (condicional, con línea «Condición:») y lista «[Posibles Planos]» traducida, con la **zona hasta el planeta** de cada misión («Stanton · Zona: todo el sistema», «Zona: Hurston», «Zona: Pyro I, Monox, PYR3 L3-L5», «Zona: sistema Nyx»…) y los planos **agrupados por tipo de componente** (Armas de nave, Escudos, Radares, Armadura…), con su **probabilidad** cuando no son seguros («25 % de probabilidad»); bloque de **Reputación** al final de cada descripción (ganancia real, dónde aplica, penalización por fallo); puntos de **Escenario** en eventos dinámicos; en las misiones de mercenario que pueden traer un **piloto de élite**, su probabilidad por dificultad, su nave, su botín y las naves enemigas posibles (de mayor a menor) con el número de enemigos cuando las oleadas son fijas; títulos de transporte de carga compactos (rango y tipo de ruta a la vista); y marca `[!]` en sustancias ilegales
 - **Stats reales en armas FPS y equipo**: DPS, daño, todos los modos de disparo reales, velocidad, caída de daño, giro previo de las ametralladoras rotativas (tiempo hasta la primera bala), peso de armaduras/ropa/cargadores, tolerancia a fuerza G, daño de granadas y efectos reales de todos los accesorios — extraídos del propio juego en cada parche
 - **Stats reales en naves**: 122 armas de nave (DPS, Alpha, cadencia, alcance, capacitor…) y 334 componentes con prefijo compacto de clase/tamaño/grado (ej. `[MIL|2|A] Bracer`)
 - **Misiles y bombas identificados**: tipo de tracking (IR/EM/CS) para saber qué contramedida usar, y tamaño en bombas (B3/B5/B10)
@@ -57,7 +57,7 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 |---|---|---|
 | Traducción al español | Todas las claves del juego, traducidas y mantenidas de forma independiente sobre una base evolutiva propia (origen: comunidad Thord82, hoy auditada al completo) | 91.607 |
 | Misiones — planos | Títulos con `[BP]` (383, de ellos 29 condicionales `[BP]*` con línea «Condición:») + listas «[Posibles Planos]» (367, con la zona hasta el planeta y los planos por tipo de componente) | 750 |
-| Misiones — reputación y eventos | Bloque Reputación (802) + bloque Escenario en eventos dinámicos (108) | 910 |
+| Misiones — reputación y eventos | Bloque Reputación (802) + bloque Escenario en eventos dinámicos (109) + piloto de élite, naves y enemigos en misiones de mercenario | 911 |
 | Transporte y sustancias ilegales | Títulos de carga compactos con rango y tipo de ruta (4) + marca `[!]` en drogas (8) | 12 |
 | Armas FPS | Descripciones con stats y modos de disparo reales: DPS, Alpha, velocidad, caída de daño, todos los modos, giro previo de las rotativas | 353 |
 | Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.000 piezas con Peso/Stun/Impacto y 986 con tolerancia a fuerza G | 1.950 |

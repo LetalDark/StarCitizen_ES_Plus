@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.38.9 — 2026-12-06
+
+Piloto de élite en las misiones de mercenario, y LIVE al día.
+
+**Cambios (LIVE 4.10.3 y PTU 5.0):**
+- **Piloto de élite**: en las misiones de mercenario que pueden traer un as, la descripción indica la probabilidad de que aparezca (5 % en Fácil, 10 % en Media, 20 % en Difícil, 25 % en Muy difícil y 33 % en Súper), su nave (Hornet F7) y lo que lleva encima (3 MG Scrip o 3 Council Scrip y, a veces, una medalla prístina). Si la variante de un sistema no lo trae, lo avisa («no en Pyro»).
+- **Enemigos y naves**: las mismas misiones listan las naves enemigas que pueden salir, de la más grande a la más pequeña, y cuántas salen y en cuántas oleadas cuando son fijas (defender tanques u objetos, emboscadas); en patrullas y misiones por fases, que se deciden al jugarlas, pone «varía según la misión».
+- **Bloques de misión recuperados**: vuelven los puntos de escenario de una misión de Clean Air (PTU) y se conservan los planos y la reputación de varias misiones de Foxwell, Eckhart e InterSec (LIVE).
+- **LIVE 4.10.3**: incorpora además un centenar de correcciones de texto hechas en las últimas versiones (objetos, Gremio de Cazarrecompensas…).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.607 · PTU 95.014
+
 ## v1.38.8 — 2026-12-05
 
 PTU 5.0 al día con su nuevo build.
