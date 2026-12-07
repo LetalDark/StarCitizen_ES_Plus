@@ -17,7 +17,7 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 
 - **LIVE — Alpha 4.10.3** (build 13220821): parche completo en español, traducido desde su primer parche de pruebas
 - **PTU — Alpha 5.0** (build 13359551): traducido desde su primer build de pruebas
-- Última release: **v1.38.9** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
+- Última release: **v1.38.10** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
 
@@ -55,9 +55,9 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 
 | Capa | Contenido | Claves |
 |---|---|---|
-| Traducción al español | Todas las claves del juego, traducidas y mantenidas de forma independiente sobre una base evolutiva propia (origen: comunidad Thord82, hoy auditada al completo) | 91.607 |
-| Misiones — planos | Títulos con `[BP]` (383, de ellos 29 condicionales `[BP]*` con línea «Condición:») + listas «[Posibles Planos]» (367, con la zona hasta el planeta y los planos por tipo de componente) | 750 |
-| Misiones — reputación y eventos | Bloque Reputación (802) + bloque Escenario en eventos dinámicos (109) + piloto de élite, naves y enemigos en misiones de mercenario | 911 |
+| Traducción al español | Todas las claves del juego, traducidas y mantenidas de forma independiente sobre una base evolutiva propia (origen: comunidad Thord82, hoy auditada al completo) | 91.565 |
+| Misiones — planos | Títulos con `[BP]` (366, de ellos 23 condicionales `[BP]*` con línea «Condición:») + listas «[Posibles Planos]» (361, con la zona hasta el planeta y los planos por tipo de componente) | 727 |
+| Misiones — reputación y eventos | Bloque Reputación (802) + bloque Escenario en eventos dinámicos (104) + enemigos, naves y nave a proteger en todas las misiones con combate de naves (con piloto de élite en las de mercenario) | 906 |
 | Transporte y sustancias ilegales | Títulos de carga compactos con rango y tipo de ruta (4) + marca `[!]` en drogas (8) | 12 |
 | Armas FPS | Descripciones con stats y modos de disparo reales: DPS, Alpha, velocidad, caída de daño, todos los modos, giro previo de las rotativas | 353 |
 | Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.000 piezas con Peso/Stun/Impacto y 986 con tolerancia a fuerza G | 1.950 |
@@ -66,9 +66,9 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 | Misiles y bombas | Prefijo de tracking `IR`/`EM`/`CS` en misiles (137) + tamaño `B#` en bombas (6) | 143 |
 | Minería | Nombres abreviados del HUD y compendio del diario reorganizado por rareza | 40 |
 | Fabricación en materiales | Bloque "Fabricación" en minerales y materiales (refinado y en bruto) | 50 |
-| Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 19.551 |
+| Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 22.345 |
 
-**Total: 91 607 claves en LIVE (4.10.3, build 13220821) y 95 014 en PTU (5.0, build 13359551). Parche 4.10 completo en español desde el día de su salida y la 5.0 traducida desde su primer build de pruebas**
+**Total: 91 565 claves en LIVE (4.10.3, build 13220821) y 94 964 en PTU (5.0, build 13359551). Parche 4.10 completo en español desde el día de su salida y la 5.0 traducida desde su primer build de pruebas**
 
 ## Guía de formatos
 

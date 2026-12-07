@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.38.10 — 2026-12-07
+
+Revisión a fondo de la traducción: fuera las traducciones literales que arrastraba el texto heredado, y más información de combate en las misiones.
+
+**Cambios (LIVE 4.10.3 y PTU 5.0):**
+- **Naves enemigas en todas las misiones de combate**: cualquier misión con naves enemigas indica cuáles pueden salir y cuántas; las de escolta o defensa dicen además qué nave hay que proteger.
+- **Adiós a las traducciones literales**: unas 5.000 frases por canal revisadas contra el texto original del juego para que digan lo mismo, en español natural. Diálogos de NPC, avisos por radio, contratos, menús, pantallas de nave y del mobiGlas.
+- **Interfaz más clara**: *Loadout* es «Equipamiento» (no «Carga»), los avisos de fallo de nave dicen qué ha fallado («QTM FALLO»), el modo de navegación ya no sale como «valor liquidativo», las contramedidas de ruido se llaman «Ruido» y los rangos de la Armada son de marina.
+- **Te hablan de tú**: terminales, quioscos, mensajes de error, objetivos de misión y descripciones de objetos dejan el «usted». Lo conservan los documentos oficiales (diarios de reputación, avisos de jurisdicción, contratos legales).
+- **Coherencia**: «los Nine Tails», «el Idris», «Recibido» en la radio, «Se busca» en las recompensas, y el capitán Martel de la People's Alliance ya es «el capitán». Los escoltas de Arena Commander que hablan alemán o portugués lo conservan.
+- **Contrato de introducción de Hurston traducido entero** (antes se resumía a partir de la cláusula 4).
+- Se corrigen erratas del texto original del juego (un nombre de jefe pirata, números de ranura repetidos, caracteres rotos en subtítulos).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 94.964
+
 ## v1.38.9 — 2026-12-06
 
 Piloto de élite en las misiones de mercenario, y LIVE al día.
