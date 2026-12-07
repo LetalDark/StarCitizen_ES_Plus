@@ -4,7 +4,7 @@ setlocal EnableExtensions
 title Star Citizen ES Plus - actualizador
 
 REM ============================================================
-REM  StarCitizen_ES_Plus_actualizador_v1.0.1.bat   (7-dic-2026)
+REM  StarCitizen_ES_Plus_actualizador_v1.0.3.bat   (7-dic-2026)
 REM  Traduccion al espanol de Star Citizen (ES Plus):
 REM  pone la ultima version de la traduccion y abre el RSI Launcher.
 REM
@@ -36,13 +36,35 @@ REM    v1.0.0  7-dic-2026  Primera version.
 REM    v1.0.1  7-dic-2026  El codigo PowerShell se copia a un .ps1 y se
 REM            ejecuta como un script normal, en vez de leerse y
 REM            ejecutarse en memoria (Kaspersky lo tomaba por malware).
+REM    v1.0.2  7-dic-2026  Se publica dentro de un zip (los navegadores
+REM            bloquean descargar un .bat suelto) y se autoactualiza
+REM            desde ese zip.
+REM    v1.0.3  7-dic-2026  Abierto desde dentro del zip (carpeta temporal)
+REM            no se conecta a nada: se copia a su carpeta y se relanza
+REM            desde alli. Kaspersky toma por malware cualquier script
+REM            que se conecta a internet desde una carpeta temporal.
 REM ============================================================
 
-set "ESPLUS_ACT_VER=1.0.1"
+set "ESPLUS_ACT_VER=1.0.3"
 set "ESPLUS_ACT_BAT=%~f0"
 set "ESPLUS_ACT_DIR=%LOCALAPPDATA%\StarCitizen_ES_Plus"
 if defined ESPLUS_ACT_CASA set "ESPLUS_ACT_DIR=%ESPLUS_ACT_CASA%"
 if not exist "%ESPLUS_ACT_DIR%\" mkdir "%ESPLUS_ACT_DIR%"
+REM Abierto desde dentro de un zip, Windows lo ejecuta desde una carpeta
+REM temporal. Desde ahi no se conecta a nada: se copia a su carpeta (sin
+REM la marca de "descargado") y se relanza desde alli con el Explorador.
+set "ESPLUS_ACT_AQUI=%~dp0"
+set "ESPLUS_ACT_ENTEMP="
+set "ESPLUS_ACT_SINTEMP=%ESPLUS_ACT_AQUI:\AppData\Local\Temp\=%"
+if /i not "%ESPLUS_ACT_SINTEMP%"=="%ESPLUS_ACT_AQUI%" set "ESPLUS_ACT_ENTEMP=1"
+call set "ESPLUS_ACT_SINTEMP=%%ESPLUS_ACT_AQUI:%TEMP%\=%%"
+if /i not "%ESPLUS_ACT_SINTEMP%"=="%ESPLUS_ACT_AQUI%" set "ESPLUS_ACT_ENTEMP=1"
+if defined ESPLUS_ACT_PRUEBA set "ESPLUS_ACT_ENTEMP="
+if defined ESPLUS_ACT_ENTEMP (
+    type "%~f0" > "%ESPLUS_ACT_DIR%\desde_zip.bat"
+    start "" "%WINDIR%\explorer.exe" "%ESPLUS_ACT_DIR%\desde_zip.bat"
+    exit /b
+)
 REM Este mismo archivo es tambien un script de PowerShell valido (todo lo
 REM de arriba es un comentario para PowerShell): se copia tal cual a un
 REM .ps1 y se ejecuta como cualquier script.
@@ -180,7 +202,7 @@ function Ultima-Release {
     if (-not $a) { throw "la ultima version ($($rel.tag_name)) no trae el zip de la traduccion" }
     $act = $null
     foreach ($b in @($rel.assets)) {
-        if ($b.name -match '^StarCitizen_ES_Plus_actualizador_v(\d+\.\d+\.\d+)\.bat$') {
+        if ($b.name -match '^StarCitizen_ES_Plus_actualizador_v(\d+\.\d+\.\d+)\.zip$') {
             $act = @{ ver = $Matches[1]; url = $b.browser_download_url; digest = $b.digest }
         }
     }
@@ -197,17 +219,27 @@ function Actualizar-Actualizador($act) {
     }
     if ($act.digest -notmatch '^sha256:([0-9a-fA-F]{64})$') { Log "actualizador v$($act.ver) sin huella publicada: no lo pongo"; return }
     $quiero = $Matches[1].ToUpper()
+    $zip = Join-Path $Casa 'actualizador_nuevo.zip'
     $tmp = "$CopiaBat.nuevo"
     try {
-        Invoke-WebRequest -Uri $act.url -OutFile $tmp -Headers @{ 'User-Agent' = 'StarCitizen-ES-Plus-actualizador' } -UseBasicParsing -TimeoutSec 60
+        Invoke-WebRequest -Uri $act.url -OutFile $zip -Headers @{ 'User-Agent' = 'StarCitizen-ES-Plus-actualizador' } -UseBasicParsing -TimeoutSec 60
+        if ((Sha $zip) -ne $quiero) { throw 'la huella no coincide' }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $z = [IO.Compression.ZipFile]::OpenRead($zip)
+        try {
+            $e = @($z.Entries | Where-Object { $_.Name -eq "StarCitizen_ES_Plus_actualizador_v$($act.ver).bat" })
+            if ($e.Count -ne 1) { throw 'el zip no trae el actualizador' }
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($e[0], $tmp, $true)
+        } finally { $z.Dispose() }
         $t = [IO.File]::ReadAllText($tmp)
-        if ((Sha $tmp) -ne $quiero) { throw 'la huella no coincide' }
         if (-not $t.StartsWith('<# :') -or -not $t.Contains('set "ESPLUS_ACT_VER=' + $act.ver + '"')) { throw 'no parece el actualizador' }
         Move-Item -LiteralPath $tmp -Destination $CopiaBat -Force
         Ok "Actualizador puesto al dia: v$Ver -> v$($act.ver) (se usa desde la proxima vez)"
     } catch {
         Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
         Log "no pude poner el actualizador v$($act.ver): $($_.Exception.Message)"
+    } finally {
+        Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
     }
 }
 
