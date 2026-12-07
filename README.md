@@ -21,6 +21,10 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 
 ## Instalación — cómo poner Star Citizen en español
 
+**Instalación fácil (beta)**: descarga el **actualizador** (`StarCitizen_ES_Plus_actualizador_….bat`) de la [última versión](https://github.com/LetalDark/StarCitizen_ES_Plus/releases/latest) y ábrelo con doble clic. Encuentra el juego (LIVE y PTU, aunque estén en discos distintos), pone la última traducción y abre el RSI Launcher. Además crea el acceso «RSI Launcher (Traducción ES Plus)» en el escritorio y en Inicio, que repite todo esto cada vez que juegas. Windows avisará de «editor desconocido»: pulsa *Más información → Ejecutar de todas formas*. Su código está en [`actualizador/`](actualizador/).
+
+**Instalación manual:**
+
 1. Descarga el ZIP de la [última release](https://github.com/LetalDark/StarCitizen_ES_Plus/releases/latest)
 2. Extrae el contenido en la carpeta de instalación de Star Citizen (ej: `C:\Program Files\Roberts Space Industries\StarCitizen\`)
 3. La estructura queda así (cada carpeta es el canal del RSI Launcher):

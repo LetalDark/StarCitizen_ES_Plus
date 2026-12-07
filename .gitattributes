@@ -1,0 +1,2 @@
+# El .bat se guarda tal cual (CRLF): con LF, cmd rompe bloques y saltos en algunos Windows
+actualizador/*.bat -text
