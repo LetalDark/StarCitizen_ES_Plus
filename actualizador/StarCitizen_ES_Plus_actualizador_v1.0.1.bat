@@ -4,7 +4,7 @@ setlocal EnableExtensions
 title Star Citizen ES Plus - actualizador
 
 REM ============================================================
-REM  StarCitizen_ES_Plus_actualizador_v1.0.0.bat   (7-dic-2026)
+REM  StarCitizen_ES_Plus_actualizador_v1.0.1.bat   (7-dic-2026)
 REM  Traduccion al espanol de Star Citizen (ES Plus):
 REM  pone la ultima version de la traduccion y abre el RSI Launcher.
 REM
@@ -33,17 +33,27 @@ REM  Volver al ingles: borra la linea g_language del user.cfg.
 REM
 REM  Historial:
 REM    v1.0.0  7-dic-2026  Primera version.
+REM    v1.0.1  7-dic-2026  El codigo PowerShell se copia a un .ps1 y se
+REM            ejecuta como un script normal, en vez de leerse y
+REM            ejecutarse en memoria (Kaspersky lo tomaba por malware).
 REM ============================================================
 
-set "ESPLUS_ACT_VER=1.0.0"
+set "ESPLUS_ACT_VER=1.0.1"
 set "ESPLUS_ACT_BAT=%~f0"
+set "ESPLUS_ACT_DIR=%LOCALAPPDATA%\StarCitizen_ES_Plus"
+if defined ESPLUS_ACT_CASA set "ESPLUS_ACT_DIR=%ESPLUS_ACT_CASA%"
+if not exist "%ESPLUS_ACT_DIR%\" mkdir "%ESPLUS_ACT_DIR%"
+REM Este mismo archivo es tambien un script de PowerShell valido (todo lo
+REM de arriba es un comentario para PowerShell): se copia tal cual a un
+REM .ps1 y se ejecuta como cualquier script.
+type "%~f0" > "%ESPLUS_ACT_DIR%\actualizador.ps1"
 REM Lanzar y salir en UNA linea: cmd la lee entera antes de ejecutarla, asi
 REM que este .bat se puede sustituir por una version nueva mientras corre.
-powershell -NoProfile -Command "$s=[IO.File]::ReadAllText($env:ESPLUS_ACT_BAT,[Text.Encoding]::UTF8); & ([scriptblock]::Create($s))" & exit /b
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File "%ESPLUS_ACT_DIR%\actualizador.ps1" & exit /b
 #>
 
 # ------------------------------------------------------------------
-# A partir de aqui es PowerShell (el .bat de arriba solo lo arranca).
+# A partir de aqui es PowerShell (el .bat de arriba lo copia a un .ps1 y lo arranca).
 # ------------------------------------------------------------------
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
