@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.38.11 — 2026-12-08
+
+Nuevo build del PTU 5.0, el oficio de *Salvage* pasa a llamarse «Desguace» y las naves van en femenino.
+
+**Cambios (LIVE 4.10.3 y PTU 5.0):**
+- **PTU 5.0 al día** con el build 13371922.
+- **«Desguace»**: el oficio de *Salvage* se llamaba «Recuperación», que también se usaba para recuperar cajas negras, datos u objetos. Ahora es «Desguace» en el tablón de contratos, la reputación, los modos de nave, los rayos y cabezales («Rayo de desguace»), los derechos de desguace y los planos; lo que queda de un pecio es «chatarra» o «restos», y quien lo hace, «chatarrero».
+- **Naves y motos en femenino**: «la Idris», «la MOLE», «la Gladius», «la Nox», con toda la frase concordada («Una Idris comandada…», «la nave perfecta»). Los vehículos de tierra siguen en masculino («el tanque Nova», «el Cyclone») y, cuando el texto dice «caza» o «carguero», manda esa palabra («es un caza»).
+- Pequeñas correcciones: «Asalto», «Médico», «Sí, esto funcionará.» y la lista de posibles planos de algunos contratos de Adagio en el PTU.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 94.965
+
 ## v1.38.10 — 2026-12-07
 
 Revisión a fondo de la traducción: fuera las traducciones literales que arrastraba el texto heredado, y más información de combate en las misiones.
