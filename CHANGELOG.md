@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.38.13 — 2026-12-09
+
+Correcciones de texto en los dos canales: tildes mal puestas, el menú principal y el creador de personaje.
+
+**Cambios (LIVE 4.10.3 y PTU 5.0):**
+- **Tildes que sobraban**: fuera 120 tildes mal puestas que venían de traducciones antiguas («estaciónes», «municiónes», «maquína», «guardías», «patrónes», «especímen»…).
+- **Menú principal**: «Experimenta el universo de Star Citizen Alpha», «Explora algunas de las ubicaciones únicas del universo de Star Citizen», «Restablecer personaje» (antes «carácter»), «CAMBIO DE SERVIDOR NO DISPONIBLE» y los avisos de suspensión, ahora tuteando y con «Universo Persistente».
+- **Creador de personaje**: los botones dicen «Sí» con tilde, la pestaña de la nariz ya no pone «Morro», «Versión», «Opacidad de las manchas solares», «Cargar y guardar», «Color de las puntas» y el panel de tinte del pelo más limpio.
+- **Menú del Universo Persistente**: región «EE. UU.» y la lista de servicios de Port Tressler y Baijini Point bien escrita.
+- **Canales y tren**: «Te has unido al %s» y el resto de mensajes de canales y grupos, y en el andén «El tren llegará en / saldrá en».
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 94.965
+
 ## v1.38.12 — 2026-12-09
 
 Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
