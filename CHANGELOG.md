@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.38.12 — 2026-12-09
+
+Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
+
+**Cambios (PTU 5.0):**
+- **PTU 5.0 al día** con el build 13381898: los textos son los mismos, pero cambian datos de misiones y de reputación.
+- 5 contratos de Eckhart Security y Northrock ya no dan planos: pierden la etiqueta [BP] y su lista de «Posibles Planos».
+- 52 recompensas de reputación al día (por ejemplo, Covalex y Ling dan reputación de «Transporte» en vez de «General», y Hockrow da +200 en el Gremio de Mercenarios en vez de +400).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 94.965
+
 ## v1.38.11 — 2026-12-08
 
 Nuevo build del PTU 5.0, el oficio de *Salvage* pasa a llamarse «Desguace» y las naves van en femenino.
