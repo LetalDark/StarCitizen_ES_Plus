@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.38.14 — 2026-12-10
+
+Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
+
+**Cambios (PTU 5.0):**
+- **Vehículos nuevos**: Anvil HM6 Auxilia (todoterreno polivalente con zona médica y fabricador) y Greycat MFC («Mobile Fabrication Center», enfoque «Fabricación»), con sus fabricadores RediMake "HM6" y "MXC".
+- **8 pinturas**: HM6 Arbor Camo, Firefront, Stonefall y Jade Storm; MXC Steelheart, Goldstrike, Backwoods Camo y Purslane.
+- **Radares**: la asistencia de apuntado de 12 radares pequeños casi se duplica en este build y la ficha lo refleja (p. ej. Prevenir «Asist: 918-1753m»).
+- **Inventario y Arena Commander**: «Eliminar artículo inutilizado» y el aviso de vidas devueltas «REAPARICIONES RECUPERADAS».
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 94.988
+
 ## v1.38.13 — 2026-12-09
 
 Correcciones de texto en los dos canales: tildes mal puestas, el menú principal y el creador de personaje.
