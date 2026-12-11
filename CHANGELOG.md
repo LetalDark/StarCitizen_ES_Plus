@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.38.15 — 2026-12-11
+
+Nuevo build del PTU 5.0 y unas correcciones también en el LIVE 4.10.3.
+
+**Cambios (PTU 5.0):**
+- **Vehículos nuevos**: MISC RAPTOR (camión de limpieza, enfoque «Limpieza») y MISC PELICAN (carga ligera), con su «Depósito de basura RAPTOR» y su «Plataforma de carga PELICAN».
+- **Argo MPUV modular**: la MPUV base y sus módulos MPUV-1C, MPUV-1P y MPUV-1T; pinturas y palas de vuelo pasan a decir «MPUV».
+- **Planos del tablón de Nyx**: 39 recompensas con nombre nuevo, sin el «Plano de» delante (como en inglés).
+- **Misión nueva de Hockrow**: «Herramientas robadas en Teach's», con el «Juego de herramientas de Cleever».
+- **Cazarrecompensas en Nyx**: en este build ya no dan planos, así que pierden la marca [BP] y la lista de «Posibles Planos».
+
+**Cambios (PTU y LIVE):**
+- La descripción de la MPUV-1T pasa a femenino, las palas de vuelo estándar dicen «Este es el Flight Blade» y el contrato de la llave de cifrado habla de «taquilla de entrega».
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.009
+
 ## v1.38.14 — 2026-12-10
 
 Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
