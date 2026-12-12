@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.38.16 — 2026-12-12
+
+Nuevo build del PTU 5.0 y toda la ropa revisada, también en el LIVE 4.10.3.
+
+**Cambios (PTU 5.0):**
+- **Prendas en sus colores nuevos**: llegan las descripciones de muchas variantes de color (Bannock, Cumulus, Tulsi, Zelena, Sharud, Cerrado, Campo…), iguales a su prenda original.
+- **MISC RAPTOR**: sus controles dicen «Activar/Detener cepillos». Torreta nueva «Torreta MTX-AA».
+- **Nyx I**: minerales para minería con vehículo terrestre y recolectables al día; la guía de recolectables y el Compendio de minería incluyen Nyx I.
+
+**Cambios (PTU y LIVE):**
+- **Toda la ropa revisada**: más de 360 descripciones corregidas contra el original. Tuteo en vez de usted, tildes y erratas, y textos que decían otra cosa («discreto, pero llamativo» → «discreto, pero sin perder estilo», «plumero» → «guardapolvo», guantes «antideslizantes»).
+- **Datos de las prendas como en el juego**: «Rango térmico» en vez de «Temperatura. Clasificación» y la capacidad de carga correcta (algunas chaquetas y pantalones decían 8.7K cuando son 1K).
+- La prenda original y sus variantes de color dicen exactamente lo mismo.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.099
+
 ## v1.38.15 — 2026-12-11
 
 Nuevo build del PTU 5.0 y unas correcciones también en el LIVE 4.10.3.

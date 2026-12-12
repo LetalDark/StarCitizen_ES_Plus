@@ -16,7 +16,7 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 ## Versión actual
 
 - **LIVE — Alpha 4.10.3** (build 13220821): parche completo en español, traducido desde su primer parche de pruebas
-- **PTU — Alpha 5.0** (build 13405004): traducido desde su primer build de pruebas
+- **PTU — Alpha 5.0** (build 13416434): traducido desde su primer build de pruebas
 - Última release: **v1.38.15** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
@@ -64,15 +64,15 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 | Misiones — reputación y eventos | Bloque Reputación (802) + bloque Escenario en eventos dinámicos (104) + enemigos, naves y nave a proteger en todas las misiones con combate de naves (con piloto de élite en las de mercenario) | 906 |
 | Transporte y sustancias ilegales | Títulos de carga compactos con rango y tipo de ruta (4) + marca `[!]` en drogas (8) | 12 |
 | Armas FPS | Descripciones con stats y modos de disparo reales: DPS, Alpha, velocidad, caída de daño, todos los modos, giro previo de las rotativas | 353 |
-| Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.000 piezas con Peso/Stun/Impacto y 986 con tolerancia a fuerza G | 1.950 |
+| Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.000 piezas con Peso/Stun/Impacto y 986 con tolerancia a fuerza G | 1.953 |
 | Armas de nave | Descripciones con el bloque completo de stats (DPS, Alpha, RPM, penetración, capacitor, masa…) | 138 |
 | Componentes de nave | Prefijo clase\|tamaño\|grado en el nombre + stats por tipo en la descripción | 397 |
 | Misiles y bombas | Prefijo de tracking `IR`/`EM`/`CS` en misiles (137) + tamaño `B#` en bombas (6) | 143 |
 | Minería | Nombres abreviados del HUD y compendio del diario reorganizado por rareza | 40 |
 | Fabricación en materiales | Bloque "Fabricación" en minerales y materiales (refinado y en bruto) | 50 |
-| Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 22.916 |
+| Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 23.059 |
 
-**Total: 91 565 claves en LIVE (4.10.3, build 13220821) y 95 009 en PTU (5.0, build 13405004). Parche 4.10 completo en español desde el día de su salida y la 5.0 traducida desde su primer build de pruebas**
+**Total: 91 565 claves en LIVE (4.10.3, build 13220821) y 95 099 en PTU (5.0, build 13416434). Parche 4.10 completo en español desde el día de su salida y la 5.0 traducida desde su primer build de pruebas**
 
 ## Guía de formatos
 
