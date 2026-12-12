@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.38.17 — 2026-12-12
+
+Corrección de los carteles de las plataformas de aterrizaje, en LIVE y PTU.
+
+**Cambios (PTU y LIVE):**
+- **Los carteles de las plataformas ya caben**: «PLATAFORMA 02» se salía del cartel del hangar; ahora los carteles y los botones del ascensor dicen «Pad 01…16» («Pad 01 y 02»). En las frases (control de tráfico, mapa) sigue «plataforma de aterrizaje».
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.099
+
 ## v1.38.16 — 2026-12-12
 
 Nuevo build del PTU 5.0 y toda la ropa revisada, también en el LIVE 4.10.3.
