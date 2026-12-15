@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.38.18 — 2026-12-15
+
+Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
+
+**Cambios (PTU 5.0):**
+- **Guía de recolectables**: el hongo Gatala se encuentra en «Bosques de Nyx I».
+- **Misiones de InterSec de destruir naves**: la lista de naves que te puedes encontrar está al día con el juego en todos los niveles, también las Vanduul (entra el Destructor Vanduul Mauler).
+- **Misión de Hockrow de recuperar objetos**: ya no muestra la reputación que el juego dejó de dar.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.099
+
 ## v1.38.17 — 2026-12-12
 
 Corrección de los carteles de las plataformas de aterrizaje, en LIVE y PTU.
