@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.38.19 — 2026-12-16
+
+Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
+
+**Cambios (PTU 5.0):**
+- **Recompensas del Gremio de Cazarrecompensas en Nyx**: vuelven a dar planos y la descripción los lista en «Posibles Planos»: escopeta R97 y su cargador, y casco y armadura Monde y Monde Hiro.
+- **Naves enemigas de las recompensas y certificaciones del Gremio**: la lista está al día con el juego, que las ha renovado en todos los niveles (por ejemplo, en «Muy fácil» ya no salen Razor ni Fury, sino Avenger, Gladius o Reliant).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.099
+
 ## v1.38.18 — 2026-12-15
 
 Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
