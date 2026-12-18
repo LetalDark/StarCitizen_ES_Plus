@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.38.20 — 2026-12-18
+
+Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
+
+**Cambios (PTU 5.0):**
+- **Origin M60**: la nave nueva, con su ficha (caza ligero) y sus 4 pinturas (Agent Noir, Blueshift, Sunblur y Vireo Camo). También la clase de vehículo «Limpieza» y la Torreta MT8-GL.
+- **Contratos retirados en este build** (escolta de naves de Eckhart en Nyx, defensa de ubicación de Foxwell y Headhunters, sabotaje de generadores de la CFP en Pyro): dejan de anunciar planos.
+- **Trueques de Wikelo** (Ironclad, Ironclad Assault, Pitbull, Starlite, Tiburon y Clipper): ahora muestran la reputación que dan.
+- **Contrato genérico del Gremio de Cazarrecompensas en Nyx**: pasa a nivel VHRT en el espacio, como en el juego.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.112
+
 ## v1.38.19 — 2026-12-16
 
 Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
