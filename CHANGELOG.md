@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.38.21 — 2026-12-18
+
+Nuevo build del PTU 5.0, compatible con la traducción anterior. El LIVE 4.10.3 no cambia.
+
+**Cambios (PTU 5.0):**
+- **Sin cambios de texto**: CIG no ha tocado ningún texto en este build, así que el `global.ini` es el mismo de la v1.38.20 y vale tal cual. Si ya la tienes instalada, no tienes que hacer nada.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 91.565 · PTU 95.112
+
 ## v1.38.20 — 2026-12-18
 
 Nuevo build del PTU 5.0. El LIVE 4.10.3 no cambia.
