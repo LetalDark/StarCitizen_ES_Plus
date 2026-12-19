@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.39.0 — 2026-12-19
+
+La 5.0 llega a LIVE, en español desde el primer día.
+
+**Cambios (LIVE 5.0):**
+- **Misma traducción que el PTU 5.0**: CIG no ha cambiado ningún texto al pasar la 5.0 a LIVE, así que el `global.ini` es el de la v1.38.21. Si ya pusiste en LIVE la traducción del PTU 5.0, ya la tienes.
+- **El ZIP trae solo la carpeta `LIVE/`**: si aún tienes instalado el PTU de la 5.0, te vale la misma traducción.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.112
+
 ## v1.38.21 — 2026-12-18
 
 Nuevo build del PTU 5.0, compatible con la traducción anterior. El LIVE 4.10.3 no cambia.
