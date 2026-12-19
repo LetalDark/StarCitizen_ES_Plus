@@ -4,7 +4,7 @@ setlocal EnableExtensions
 title Star Citizen ES Plus - actualizador
 
 REM ============================================================
-REM  StarCitizen_ES_Plus_actualizador_v1.0.4.bat   (13-dic-2026)
+REM  StarCitizen_ES_Plus_actualizador_v1.0.5.bat   (19-dic-2026)
 REM  Traduccion al espanol de Star Citizen (ES Plus):
 REM  pone la ultima version de la traduccion y abre el RSI Launcher.
 REM
@@ -51,9 +51,18 @@ REM            falten; solo el acceso directo (que pasa --acceso) no
 REM            resucita el que hayas borrado. Los accesos apuntan a
 REM            cmd.exe (a un .bat Windows no deja anclarlo a la barra
 REM            de tareas).
+REM    v1.0.5  19-dic-2026  Cada canal recibe la traduccion de SU version
+REM            del juego: si tu LIVE ya es una version nueva y la
+REM            traduccion de LIVE aun es de la anterior, te pone la de
+REM            PTU (o HOTFIX) si es de tu misma version. Cuando el juego
+REM            se actualiza, vuelve a mirarlo aunque no haya release nueva.
+REM            Y lo primero que hace es ponerse al dia el mismo: si hay un
+REM            actualizador nuevo, lo pone y arranca ya el nuevo, que es
+REM            el que pone la traduccion y abre el launcher (hasta la
+REM            v1.0.4 el nuevo no se usaba hasta la vez siguiente).
 REM ============================================================
 
-set "ESPLUS_ACT_VER=1.0.4"
+set "ESPLUS_ACT_VER=1.0.5"
 set "ESPLUS_ACT_BAT=%~f0"
 set "ESPLUS_ACT_ACCESO="
 if /i "%~1"=="--acceso" set "ESPLUS_ACT_ACCESO=1"
@@ -111,9 +120,28 @@ function Log($m) {
     $l = '{0:yyyy-MM-dd HH:mm:ss}  {1}' -f (Get-Date), $m
     try { [IO.File]::AppendAllText($LogF, $l + "`r`n", $Utf8SinBom) } catch {}
 }
-function Di($m) { Write-Host "  $m"; Log $m }
-function Ok($m) { Write-Host "  [OK] $m" -ForegroundColor Green; Log "OK $m" }
-function Aviso($m) { $script:Avisos++; Write-Host "  [AVISO] $m" -ForegroundColor Yellow; Log "AVISO $m" }
+function Di($m) { Write-Host "     $m" -ForegroundColor Gray; Log $m }
+function Ok($m) { Write-Host '   [OK] ' -ForegroundColor Green -NoNewline; Write-Host $m; Log "OK $m" }
+function Aviso($m) { $script:Avisos++; Write-Host '   [ ! ] ' -ForegroundColor Yellow -NoNewline; Write-Host $m -ForegroundColor Yellow; Log "AVISO $m" }
+$script:NPaso = 0
+function Paso($t) {
+    $script:NPaso++
+    Write-Host ''
+    Write-Host "  $($script:NPaso). " -ForegroundColor Cyan -NoNewline
+    Write-Host $t.ToUpper() -ForegroundColor White
+    Write-Host ('  ' + ([string][char]0x2500) * 58) -ForegroundColor DarkGray
+}
+function Cabecera {
+    $ancho = 58; $b = [string][char]0x2550; $v = [string][char]0x2551
+    Write-Host ''
+    Write-Host ('  ' + [char]0x2554 + $b * $ancho + [char]0x2557) -ForegroundColor Cyan
+    foreach ($f in @(@('', 'Gray'), @('STAR CITIZEN  ES PLUS', 'White'), @("Traduccion al espanol  -  Actualizador v$Ver", 'Gray'), @('', 'Gray'))) {
+        Write-Host ('  ' + $v) -ForegroundColor Cyan -NoNewline
+        Write-Host ('    ' + $f[0]).PadRight($ancho) -ForegroundColor $f[1] -NoNewline
+        Write-Host $v -ForegroundColor Cyan
+    }
+    Write-Host ('  ' + [char]0x255A + $b * $ancho + [char]0x255D) -ForegroundColor Cyan
+}
 
 function Leer-Compartido($f) {
     # El launcher puede tener su log abierto: leer sin bloquearlo.
@@ -161,7 +189,7 @@ function Raices-Candidatas {
 function Pedir-Carpeta {
     Add-Type -AssemblyName System.Windows.Forms
     $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-    $dlg.Description = 'No encuentro Star Citizen. Elige la carpeta StarCitizen (la que contiene LIVE o PTU).'
+    $dlg.Description = 'No se ha encontrado Star Citizen. Selecciona la carpeta StarCitizen (la que contiene LIVE o PTU).'
     $dlg.ShowNewFolderButton = $false
     $dueno = New-Object System.Windows.Forms.Form -Property @{ TopMost = $true }
     try { if ($dlg.ShowDialog($dueno) -ne 'OK') { return $null } } finally { $dueno.Dispose() }
@@ -205,11 +233,11 @@ function Ultima-Release {
         Log "API de GitHub sin respuesta ($($_.Exception.Message)): plan B"
         $r = Invoke-WebRequest -Uri "https://github.com/$Repo/releases/latest" -Headers @{ 'User-Agent' = $h['User-Agent'] } -UseBasicParsing -TimeoutSec 30
         $tag = $r.BaseResponse.ResponseUri.AbsoluteUri.TrimEnd('/').Split('/')[-1]
-        if ($tag -notmatch '^v\d+\.\d+\.\d+$') { throw "no pude leer la ultima version ($tag)" }
+        if ($tag -notmatch '^v\d+\.\d+\.\d+$') { throw "no se ha podido leer la ultima version ($tag)" }
         return @{ tag = $tag; url = "https://github.com/$Repo/releases/download/$tag/StarCitizen_ES_Plus_$tag.zip"; size = $null; digest = $null; local = $false; act = $null }
     }
     $a = @($rel.assets | Where-Object { $_.name -match '^StarCitizen_ES_Plus_v\d+\.\d+\.\d+\.zip$' }) | Select-Object -First 1
-    if (-not $a) { throw "la ultima version ($($rel.tag_name)) no trae el zip de la traduccion" }
+    if (-not $a) { throw "la ultima version ($($rel.tag_name)) no incluye el paquete de traduccion" }
     $act = $null
     foreach ($b in @($rel.assets)) {
         if ($b.name -match '^StarCitizen_ES_Plus_actualizador_v(\d+\.\d+\.\d+)\.zip$') {
@@ -224,7 +252,7 @@ function Actualizar-Actualizador($act) {
     # repo) y solo si su huella SHA-256 coincide con la que da GitHub.
     if (-not $act -or [version]$act.ver -le [version]$Ver) { return }
     if (-not (Test-Path -LiteralPath $CopiaBat)) {
-        Di "Hay un actualizador nuevo (v$($act.ver)): bajalo de https://github.com/$Repo/releases/latest"
+        Di "Nueva version del actualizador disponible (v$($act.ver)): https://github.com/$Repo/releases/latest"
         return
     }
     if ($act.digest -notmatch '^sha256:([0-9a-fA-F]{64})$') { Log "actualizador v$($act.ver) sin huella publicada: no lo pongo"; return }
@@ -233,18 +261,18 @@ function Actualizar-Actualizador($act) {
     $tmp = "$CopiaBat.nuevo"
     try {
         Invoke-WebRequest -Uri $act.url -OutFile $zip -Headers @{ 'User-Agent' = 'StarCitizen-ES-Plus-actualizador' } -UseBasicParsing -TimeoutSec 60
-        if ((Sha $zip) -ne $quiero) { throw 'la huella no coincide' }
+        if ((Sha $zip) -ne $quiero) { throw 'la huella SHA-256 no coincide' }
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $z = [IO.Compression.ZipFile]::OpenRead($zip)
         try {
             $e = @($z.Entries | Where-Object { $_.Name -eq "StarCitizen_ES_Plus_actualizador_v$($act.ver).bat" })
-            if ($e.Count -ne 1) { throw 'el zip no trae el actualizador' }
+            if ($e.Count -ne 1) { throw 'el paquete no contiene el actualizador' }
             [IO.Compression.ZipFileExtensions]::ExtractToFile($e[0], $tmp, $true)
         } finally { $z.Dispose() }
         $t = [IO.File]::ReadAllText($tmp)
-        if (-not $t.StartsWith('<# :') -or -not $t.Contains('set "ESPLUS_ACT_VER=' + $act.ver + '"')) { throw 'no parece el actualizador' }
+        if (-not $t.StartsWith('<# :') -or -not $t.Contains('set "ESPLUS_ACT_VER=' + $act.ver + '"')) { throw 'el archivo descargado no es un actualizador valido' }
         Move-Item -LiteralPath $tmp -Destination $CopiaBat -Force
-        Ok "Actualizador puesto al dia: v$Ver -> v$($act.ver) (se usa desde la proxima vez)"
+        Ok "Actualizador actualizado: v$Ver -> v$($act.ver)"
     } catch {
         Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
         Log "no pude poner el actualizador v$($act.ver): $($_.Exception.Message)"
@@ -261,7 +289,7 @@ function Descargar($rel) {
     $len = (Get-Item -LiteralPath $dest).Length
     if ($null -ne $rel.size -and $len -ne $rel.size) { throw "descarga incompleta ($len de $($rel.size) bytes)" }
     if ($rel.digest -match '^sha256:([0-9a-fA-F]{64})$' -and (Sha $dest) -ne $Matches[1].ToUpper()) {
-        throw 'la descarga no coincide con la huella publicada en GitHub'
+        throw 'la descarga no coincide con la huella SHA-256 publicada en GitHub'
     }
     return $dest
 }
@@ -288,12 +316,43 @@ function Sacar-Inis($zip) {
                 $dst = Join-Path $Casa "nuevo_$ch.ini"
                 [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $dst, $true)
                 $prob = Ini-Problema $dst
-                if ($prob) { Aviso "El global.ini de $ch del zip esta mal ($prob): no lo pongo"; continue }
+                if ($prob) { Aviso "La traduccion de $ch del paquete esta danada ($prob): se omite"; continue }
                 $out[$ch] = $dst
             }
         }
     } finally { $z.Dispose() }
     return $out
+}
+
+# --- 2b. que traduccion va a cada canal ------------------------------
+function Juego-Instalado($raiz, $ch) {
+    # Version (X.Y) y build del juego instalado en ese canal, o $null.
+    try {
+        $f = Join-Path (Join-Path $raiz $ch) 'build_manifest.id'
+        if (-not (Test-Path -LiteralPath $f)) { return $null }
+        $d = (Get-Content -LiteralPath $f -Raw | ConvertFrom-Json).Data
+        $v = if ("$($d.Branch)" -match '(\d+)\.(\d+)') { "$($Matches[1]).$($Matches[2])" } else { $null }
+        return @{ ver = $v; build = "$($d.RequestedP4ChangeNum)" }
+    } catch { Log "no pude leer la version de $ch : $($_.Exception.Message)"; return $null }
+}
+
+function Version-Ini($f) {
+    # La traduccion dice su version en Frontend_PU_Version ("Alpha 5.0: ...").
+    $m = [regex]::Match([IO.File]::ReadAllText($f), '(?m)^Frontend_PU_Version(?:,P)?=Alpha (\d+)\.(\d+)')
+    if ($m.Success) { return "$($m.Groups[1].Value).$($m.Groups[2].Value)" }
+    return $null
+}
+
+function Elegir-Ini($ch, $inis, $verIni, $juego) {
+    # La del propio canal si es de su version (o si no se sabe); si no, la de
+    # otro canal del zip que si lo sea (LIVE recien salida: la del PTU).
+    $propio = if ($inis.Contains($ch)) { $ch } else { $null }
+    if (-not $juego -or -not $juego.ver) { return $propio }
+    if ($propio -and (-not $verIni[$propio] -or $verIni[$propio] -eq $juego.ver)) { return $propio }
+    foreach ($c in 'PTU', 'HOTFIX', 'LIVE') {
+        if ($c -ne $ch -and $inis.Contains($c) -and $verIni[$c] -eq $juego.ver) { return $c }
+    }
+    return $propio
 }
 
 # --- 3. poner la traduccion ----------------------------------------
@@ -312,7 +371,7 @@ function Ajustar-UserCfg($dirCanal, $ch) {
         Copy-Item -LiteralPath $f -Destination (Join-Path $Casa "user_cfg_original_$ch.cfg")
     }
     [IO.File]::WriteAllText($f, (($nuevo -join "`r`n") + "`r`n"), $Utf8SinBom)
-    Di "$ch : idioma espanol puesto en user.cfg"
+    Di "$ch : idioma configurado en espanol (user.cfg)"
 }
 
 function Poner-Traduccion($ch, $raiz, $ini) {
@@ -322,7 +381,7 @@ function Poner-Traduccion($ch, $raiz, $ini) {
     try {
         [void][IO.Directory]::CreateDirectory($dirLoc)
         if ((Test-Path -LiteralPath $dest) -and (Sha $dest) -eq (Sha $ini)) {
-            Ok "$ch : la traduccion ya estaba al dia ($dirCanal)"
+            Ok "$ch : traduccion al dia ($dirCanal)"
         } else {
             if (Test-Path -LiteralPath $dest) { Copy-Item -LiteralPath $dest -Destination (Join-Path $Casa "anterior_$ch.ini") -Force }
             $tmp = "$dest.nuevo"
@@ -333,11 +392,11 @@ function Poner-Traduccion($ch, $raiz, $ini) {
         Ajustar-UserCfg $dirCanal $ch
         return (Sha $dest)
     } catch [UnauthorizedAccessException] {
-        Aviso "$ch : Windows no me deja escribir en $dirCanal. Cierra esto y abrelo con clic derecho > Ejecutar como administrador."
+        Aviso "$ch : sin permiso de escritura en $dirCanal. Cierra esta ventana y ejecuta el actualizador como administrador (clic derecho > Ejecutar como administrador)."
     } catch [IO.IOException] {
-        Aviso "$ch : no pude escribir en $dirCanal (esta el juego abierto?): $($_.Exception.Message)"
+        Aviso "$ch : no se puede escribir en $dirCanal. Cierra el juego y vuelve a intentarlo. Detalle: $($_.Exception.Message)"
     } catch {
-        Aviso "$ch : no pude poner la traduccion en $dirCanal : $($_.Exception.Message)"
+        Aviso "$ch : error al instalar la traduccion en $dirCanal. Detalle: $($_.Exception.Message)"
     }
     return $null
 }
@@ -377,7 +436,7 @@ function Accesos-Directos($exe) {
         }
         if (-not $verCopia -or ([version]$Ver -ge [version]$verCopia -and (Sha $yo) -ne (Sha $CopiaBat))) {
             Copy-Item -LiteralPath $yo -Destination $CopiaBat -Force
-            if ($verCopia) { Di "Accesos directos puestos al dia (v$Ver)" }
+            if ($verCopia) { Di "Accesos directos actualizados (v$Ver)" }
         }
     }
     if ($Prueba -and -not $env:ESPLUS_ACT_ACCESOS) { return }
@@ -413,13 +472,13 @@ function Accesos-Directos($exe) {
         $lnk.TargetPath = $cmd
         $lnk.Arguments = $args_
         $lnk.WorkingDirectory = $Casa
-        $lnk.Description = 'Pone la ultima traduccion al espanol y abre el RSI Launcher'
+        $lnk.Description = 'Instala la ultima traduccion al espanol y abre el RSI Launcher'
         if ($icono) { $lnk.IconLocation = $icono }
         $lnk.Save()
         $creados++
     }
     if (-not (Test-Path -LiteralPath $flag)) { [IO.File]::WriteAllText($flag, (Get-Date -Format s), $Utf8SinBom) }
-    if ($creados) { Ok "Acceso directo ""$($nombre -replace '\.lnk$','')"" en el escritorio y en Inicio" }
+    if ($creados) { Ok "Acceso directo ""$($nombre -replace '\.lnk$','')"" creado en el escritorio y en el menu Inicio" }
 }
 
 function Traer-Launcher($exe) {
@@ -442,34 +501,67 @@ function Traer-Launcher($exe) {
 }
 
 # --- programa --------------------------------------------------------
-Write-Host ''
-Write-Host '  ==========================================================' -ForegroundColor Cyan
-Write-Host "   Star Citizen ES Plus - actualizador v$Ver" -ForegroundColor Cyan
-Write-Host '   Pone la ultima traduccion y abre el RSI Launcher' -ForegroundColor Cyan
-Write-Host '  ==========================================================' -ForegroundColor Cyan
-Write-Host ''
-Log "---- actualizador v$Ver"
+try { $Host.UI.RawUI.WindowTitle = "Star Citizen ES Plus - Actualizador v$Ver" } catch {}
+if ($env:ESPLUS_ACT_RELANZADO -and -not $Prueba) { Clear-Host }
+Cabecera
+Log "---- actualizador v$Ver$(if ($env:ESPLUS_ACT_RELANZADO) { ' (relanzado tras ponerse al dia)' })"
+
+# Lo primero, el propio actualizador: si hay uno nuevo publicado, se pone,
+# esta ventana deja de hacer nada y lo hace todo el nuevo (traduccion y
+# launcher). Asi la traduccion la pone siempre la ultima version.
+Paso 'Comprobando actualizaciones'
+$exe = Buscar-Launcher
+try { Accesos-Directos $exe } catch { Aviso "No se han podido crear los accesos directos. Detalle: $($_.Exception.Message)" }
+$rel = $null; $relErr = $null
+try { $rel = Ultima-Release } catch { $relErr = $_.Exception.Message }
+if ($rel -and $rel.act) { Actualizar-Actualizador $rel.act }
+$verCopia = $null
+if ((Test-Path -LiteralPath $CopiaBat) -and [IO.File]::ReadAllText($CopiaBat) -match 'set "ESPLUS_ACT_VER=(\d+\.\d+\.\d+)"') { $verCopia = $Matches[1] }
+if ($verCopia -and [version]$verCopia -gt [version]$Ver) {
+    if ($env:ESPLUS_ACT_RELANZADO) {
+        Log "ya relanzado una vez y la copia (v$verCopia) sigue siendo mas nueva que yo (v$Ver): sigo yo"
+    } else {
+        Di "Iniciando la nueva version del actualizador (v$verCopia)..."
+        $env:ESPLUS_ACT_RELANZADO = '1'
+        $arg = if ($env:ESPLUS_ACT_ACCESO) { ' --acceso' } else { '' }
+        Start-Process -FilePath (Join-Path $env:WINDIR 'System32\cmd.exe') -ArgumentList ('/c ""' + $CopiaBat + '"' + $arg + '"') -NoNewWindow -Wait
+        exit
+    }
+}
+if ($rel) { Ok "Actualizador al dia (v$Ver)" }
 
 try {
+    Paso 'Instalaciones de Star Citizen'
     $inst = Buscar-Instalacion
     if ($inst.Count -eq 0) {
-        Aviso 'No encuentro Star Citizen instalado: no pongo la traduccion.'
+        Aviso 'No se ha encontrado ninguna instalacion de Star Citizen. La traduccion no se ha instalado.'
     } else {
-        foreach ($ch in $inst.Keys) { Di "$ch encontrado en $($inst[$ch])" }
+        $juegos = @{}
+        foreach ($ch in $inst.Keys) {
+            $juegos[$ch] = Juego-Instalado $inst[$ch] $ch
+            $jv = if ($juegos[$ch]) { " (version $($juegos[$ch].ver), build $($juegos[$ch].build))" } else { '' }
+            Di "$ch detectado en $($inst[$ch])$jv"
+        }
         $est = $null
         if (Test-Path -LiteralPath $EstF) { try { $est = Get-Content -LiteralPath $EstF -Raw | ConvertFrom-Json } catch {} }
-        $rel = $null
-        try { $rel = Ultima-Release } catch {
-            Aviso "No pude consultar la ultima version (sin internet?): $($_.Exception.Message)"
-            Aviso 'Juegas con la traduccion que ya tenias.'
+        if ($relErr) {
+            Aviso "No se ha podido consultar la ultima version. Comprueba la conexion a internet. Detalle: $relErr"
+            Aviso 'Se mantiene la traduccion instalada.'
         }
         if ($rel) {
+            Paso 'Traduccion'
             Di "Ultima version publicada: $($rel.tag)"
             # Ya al dia = misma version y los archivos instalados intactos.
             $alDia = $false
             if ($est -and $est.tag -eq $rel.tag -and -not $rel.local) {
                 $alDia = $true
                 foreach ($ch in $inst.Keys) {
+                    # El juego se actualizo desde la ultima vez (o el estado es
+                    # de la v1.0.4, que no lo guardaba): volver a elegir.
+                    if ($juegos[$ch] -and "$($juegos[$ch].build)" -ne "$($est.builds.$ch)") {
+                        Log "$ch : build del juego $($juegos[$ch].build), la ultima vez $($est.builds.$ch): vuelvo a mirar"
+                        $alDia = $false; break
+                    }
                     if (@($est.en_release) -notcontains $ch) { continue }
                     $f = Join-Path $inst[$ch] "$ch\data\Localization\spanish_(spain)\global.ini"
                     if (-not (Test-Path -LiteralPath $f) -or (Sha $f) -ne $est.instalados.$ch) { $alDia = $false }
@@ -477,19 +569,28 @@ try {
                 }
             }
             if ($alDia) {
-                Ok "Ya tienes la ultima traduccion ($($rel.tag))"
+                Ok "La traduccion ya esta actualizada ($($rel.tag))"
             } else {
                 Di 'Descargando la traduccion...'
                 $zip = Descargar $rel
                 $inis = Sacar-Inis $zip
-                $hechos = @{}
+                $verIni = @{}
+                foreach ($c in @($inis.Keys)) { $verIni[$c] = Version-Ini $inis[$c]; Log "traduccion $c del zip: version $($verIni[$c])" }
+                $hechos = @{}; $builds = @{}
                 foreach ($ch in $inst.Keys) {
-                    if (-not $inis.Contains($ch)) { Di "$ch : esta version no trae traduccion para $ch; lo dejo como estaba"; continue }
-                    $h = Poner-Traduccion $ch $inst[$ch] $inis[$ch]
+                    if ($juegos[$ch]) { $builds[$ch] = $juegos[$ch].build }
+                    $src = Elegir-Ini $ch $inis $verIni $juegos[$ch]
+                    if (-not $src) { Di "$ch : esta version no incluye traduccion para $ch; sin cambios"; continue }
+                    if ($src -ne $ch) {
+                        Di "$ch : el juego esta en la version $($juegos[$ch].ver) y aun no hay traduccion de $ch para ella; se instala la de $src (misma version)"
+                    } elseif ($juegos[$ch] -and $juegos[$ch].ver -and $verIni[$ch] -and $verIni[$ch] -ne $juegos[$ch].ver) {
+                        Di "$ch : el juego esta en la version $($juegos[$ch].ver) y la traduccion disponible es de la $($verIni[$ch]); se actualizara automaticamente cuando se publique la nueva"
+                    }
+                    $h = Poner-Traduccion $ch $inst[$ch] $inis[$src]
                     if ($h) { $hechos[$ch] = $h }
                 }
                 if ($script:Avisos -eq 0) {
-                    $nuevoEst = @{ tag = $rel.tag; en_release = @($inis.Keys); instalados = $hechos; fecha = (Get-Date -Format s) }
+                    $nuevoEst = @{ tag = $rel.tag; en_release = @($hechos.Keys); instalados = $hechos; builds = $builds; fecha = (Get-Date -Format s) }
                     [IO.File]::WriteAllText($EstF, ($nuevoEst | ConvertTo-Json), $Utf8SinBom)
                 }
                 foreach ($f in Get-ChildItem -LiteralPath $Casa -Filter 'nuevo_*.ini') { Remove-Item -LiteralPath $f.FullName -Force }
@@ -498,19 +599,15 @@ try {
         }
     }
 } catch {
-    Aviso "Algo fallo: $($_.Exception.Message)"
-    Aviso 'Juegas con la traduccion que ya tenias.'
+    Aviso "Error inesperado: $($_.Exception.Message)"
+    Aviso 'Se mantiene la traduccion instalada.'
 }
 
-$exe = Buscar-Launcher
-try { Accesos-Directos $exe } catch { Aviso "No pude crear los accesos directos: $($_.Exception.Message)" }
-if ($rel -and $rel.act) { Actualizar-Actualizador $rel.act }
-
-Write-Host ''
+Paso 'RSI Launcher'
 if ($Prueba) {
-    Di 'Prueba: no abro el launcher'
+    Di 'Modo prueba: el RSI Launcher no se abre'
 } elseif (Get-Process -Name 'RSI Launcher' -ErrorAction SilentlyContinue) {
-    Di 'El RSI Launcher ya esta abierto: lo pongo delante.'
+    Di 'El RSI Launcher ya esta abierto: se muestra en primer plano.'
     try { Traer-Launcher $exe } catch { Log "no pude poner delante el launcher: $($_.Exception.Message)" }
 } elseif ($exe) {
     Di 'Abriendo el RSI Launcher...'
@@ -518,14 +615,18 @@ if ($Prueba) {
     # ventana, escribiria en ella y Windows lo cerraria al cerrarse esta.
     Start-Process -FilePath (Join-Path $env:WINDIR 'explorer.exe') -ArgumentList ('"' + $exe + '"')
 } else {
-    Aviso 'No encuentro el RSI Launcher: abrelo tu como siempre.'
+    Aviso 'No se ha encontrado el RSI Launcher: abrelo manualmente.'
 }
 
 Write-Host ''
+Write-Host ('  ' + ([string][char]0x2550) * 60) -ForegroundColor Cyan
 if ($script:Avisos -gt 0) {
-    Write-Host "  Registro: $LogF"
+    Write-Host "  Finalizado con $($script:Avisos) aviso(s). Registro: $LogF" -ForegroundColor Yellow
     if (-not $Prueba) { [void](Read-Host '  Pulsa Intro para cerrar') }
-} elseif (-not $Prueba) {
-    Write-Host '  Listo. Esta ventana se cierra sola.'
-    Start-Sleep -Seconds 4
+} else {
+    Write-Host '  Proceso completado correctamente.' -ForegroundColor Green
+    if (-not $Prueba) {
+        Write-Host '  Esta ventana se cerrara automaticamente.' -ForegroundColor DarkGray
+        Start-Sleep -Seconds 4
+    }
 }
