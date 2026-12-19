@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.39.1 — 2026-12-20
+
+Las fichas de 3 armas cuyo cargador se vacía en cada disparo o salva ya muestran el daño por segundo con la recarga incluida.
+
+**Cambios (LIVE 5.0):**
+- **Lanzamisiles Animus**: Alpha 3.3K → 8.09K (cada misil hace ahora 2695) y DPS 2.06K → 2.11K, con la recarga dentro, porque cada salva de 3 misiles vacía el cargador.
+- **Lanzacohetes Boomtube**: DPS 13.7K → 12.5K (cargador de 1: entre disparo y disparo va la recarga).
+- **Pistola Hellion**: DPS 100.5 → 19.3 (cargador de 1).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.112
+
 ## v1.39.0 — 2026-12-19
 
 La 5.0 llega a LIVE, en español desde el primer día.
