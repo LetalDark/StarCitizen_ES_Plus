@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.39.2 — 2026-12-20
+
+Cada cosa con un solo nombre: el contenedor de mineral de las naves mineras y Arena Commander, repasados.
+
+**Cambios (LIVE 5.0):**
+- **Contenedor de mineral**: el de las naves mineras era «Cápsula», «Vaina», «Módulo» o «Contenedor» según la pieza; ahora siempre «Contenedor de mineral» (Argo, MISC, Drake, Greycat ROC…), también en sus descripciones, que en algunos casos seguían en inglés. En Klescher, las tolvas de depósito se llaman tolvas también en la pantalla de inscripción.
+- **ATLS GEO**: su caja de recursos pasa a «Contenedor de recursos GEO», con la descripción traducida.
+- **Arena Commander**: deja de llamarse «Comandante de Arena»; «Expulsar jugador» (antes «Jugador de patada»), «Por Original Systems», «módulo de entrenamiento», y la interfaz y el tutorial de vuelo del instructor Gilly te tratan de tú, como el resto del juego. Una frase de Gilly que no correspondía con el original, retraducida.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.112
+
 ## v1.39.1 — 2026-12-20
 
 Las fichas de 3 armas cuyo cargador se vacía en cada disparo o salva ya muestran el daño por segundo con la recarga incluida.
