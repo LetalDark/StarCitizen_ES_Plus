@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.39.3 — 2026-12-21
+
+El juego te habla siempre de la misma forma, y el quiosco de Servicios de carga ya no corta sus textos.
+
+**Cambios (LIVE 5.0):**
+- **Quiosco de Servicios de carga**: el título dice «Serv. de carga» (antes se cortaba en «SERVICIOS DE CARG»), los desplegables «Todas» (antes «TODAS LAS»), y «Último», «Elegir categoría», «Elegir subcategoría» y «Selecciona el artículo para ver los detalles».
+- **Contenedor de mineral de la Gatac Hyun**: tenía el nombre y la descripción sin publicar y salía como código; ahora «Contenedor de mineral Gatac Hyun», con sus 8 SCU. En el quiosco de Servicios de carga seguirá saliendo como código, porque esa pantalla muestra los nombres de objeto en inglés.
+- **Una sola forma de tratarte en todo el juego** (427 textos): de tú, como el resto del juego; de usted solo cuando el original es formal («Formando con usted, señor»); en plural a los grupos y en la megafonía de avisos; y sin tratamiento donde el original es neutro. Tiendas («Transacción fallida», «Recibirás:», «Saldo actual»), centro médico, errores de conexión, avisos de intrusión («¡Sal de la zona o te arriesgas a ser procesado!»), mobiGlas, torretas remotas («Entrar en la torreta…»), contratos, productos y diálogos. De paso, 37 «este» que debían ser «esté».
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.114
+
 ## v1.39.2 — 2026-12-20
 
 Cada cosa con un solo nombre: el contenedor de mineral de las naves mineras y Arena Commander, repasados.
