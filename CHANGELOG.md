@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.39.4 — 2026-12-22
+
+El juego ya no suena formal donde el original no lo es, y el salto de Stanton a Nyx tiene su nombre correcto.
+
+**Cambios (LIVE 5.0):**
+- **Salto de Stanton a Nyx**: el marcador decía «Punto de Salto Stanton - Magnus»; ahora «Stanton - Nyx», también en su descripción y en la clínica y la estación (Nyx Gateway). El original en inglés tiene el mismo error.
+- **Trato natural en todo el juego** (1.776 textos): los contratos, productos, cartas y personajes que aún te hablaban de usted sin decirlo («su nave», «entréguelos») te tratan de tú; a los grupos se les habla de vosotros («Daos prisa, gente», «¡Rodeadlos!»); y usted o ustedes quedan solo donde el original es formal: megafonía de avisos, la Armada y los comunicados a la población.
+- **Sasha Rust es «la directora Rust»** en todas sus comunicaciones de Seguridad de Crusader (antes «el director Rust» y a veces «Director óxido»).
+- De paso, más de 250 frases que decían otra cosa distinta al original, corregidas.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.114
+
 ## v1.39.3 — 2026-12-21
 
 El juego te habla siempre de la misma forma, y el quiosco de Servicios de carga ya no corta sus textos.
