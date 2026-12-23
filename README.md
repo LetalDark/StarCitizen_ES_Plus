@@ -15,8 +15,8 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 
 ## Versión actual
 
-- **LIVE — Alpha 5.0** (build 13468618): parche completo en español desde el día de su salida, traducido desde su primer build de pruebas
-- Última release: **v1.39.4** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
+- **LIVE — Alpha 5.0** (build 13486822): parche completo en español desde el día de su salida, traducido desde su primer build de pruebas
+- Última release: **v1.39.5** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
 
@@ -71,7 +71,7 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 | Fabricación en materiales | Bloque "Fabricación" en minerales y materiales (refinado y en bruto) | 50 |
 | Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 23.762 |
 
-**Total: 95 114 claves en LIVE (5.0, build 13468618). La 5.0, traducida desde su primer build de pruebas, llega a LIVE completa en español desde el día de su salida**
+**Total: 95 114 claves en LIVE (5.0, build 13486822). La 5.0, traducida desde su primer build de pruebas, llega a LIVE completa en español desde el día de su salida**
 
 ## Guía de formatos
 

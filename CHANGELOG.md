@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.39.5 — 2026-12-24
+
+Compatible con el nuevo build de la 5.0 en LIVE.
+
+**Cambios (LIVE 5.0):**
+- **Sin cambios de texto**: CIG no ha tocado ningún texto en este build (13486822), así que la traducción es la misma de la v1.39.4 y vale tal cual. Si ya la tienes instalada, no tienes que hacer nada.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.114
+
 ## v1.39.4 — 2026-12-22
 
 El juego ya no suena formal donde el original no lo es, y el salto de Stanton a Nyx tiene su nombre correcto.
