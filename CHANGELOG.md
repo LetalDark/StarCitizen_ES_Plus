@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.39.6 — 2026-12-24
+
+Las cifras de las armas de mano, calculadas de nuevo con los datos del juego, y muchas frases que decían otra cosa distinta al original.
+
+**Cambios (LIVE 5.0):**
+- **Armas de mano**: DPS recalculado y corregido donde no cuadraba. Los más grandes: Model-K2 en automático (33 → 154), Verdict en modo 1 (62,4 → 143,5), Yubarev (130 → 189,6), Pulse (97,9 en frío y 195,8 caliente), Ravager-212 (303,3 → 260), Atzkav «Venom» (74,6 → 60) y la Vendetta «Tripwire», que salía a 0.
+- **Armas que cambian con el calor**: la Pulse, la Fresnel, la Verdict y el Model-K2 muestran ahora también su DPS [Combinado], y la Fresnel el [Caliente].
+- **Cañones**: Escalate 1 dice que añade un disparo a cada ráfaga y Escalate 2, que la carga tarda un 30 % menos.
+- **Arena Commander**: el equipo es «los Aeros» (en muchas frases ponía «Eros») y los locutores saludan a todo el público («Bienvenidos a Astro Arena»). Casi 90 frases repasadas.
+- **Contactos de misiones** (Ruto, Klim, Eckhart…): ya no te ofrecen «conciertos» ni te piden «impulsar» cosas, sino trabajos y robos; y los avisos y noticias llegan «por Spectrum», no «por la especificación».
+- **BlacJac**: un solo lema en todos sus contratos, «Protección Brindada» (tenía tres), con las descripciones repasadas.
+- **Componentes de nave**: «planta de energía» en lugar de «central eléctrica» y Wen/Cassel Propulsion con su nombre original.
+- **Reabastecimiento de Headhunters**: avisa de que el material se entrega refinado, y las pistas de dónde buscarlo son las del original.
+- **Mensajes de compra y venta de las tiendas**: la cantidad, el artículo y el destino usan los mismos marcadores que el original.
+- **Caja negra de la Starfarer**: recuperada una línea que faltaba.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.114
+
 ## v1.39.5 — 2026-12-24
 
 Compatible con el nuevo build de la 5.0 en LIVE.
