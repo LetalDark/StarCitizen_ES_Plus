@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.39.7 — 2026-12-26
+
+Mochilas, armaduras y ropa con su descripción y con la capacidad que tienen de verdad.
+
+**Cambios (LIVE 5.0):**
+- **40 piezas que no tenían descripción** ya la tienen: enseñaban un código interno en el inventario, también en inglés. Son cinco mochilas MacFlex, la edición Red Alert completa (armaduras ADP-mk4, Aril, Artimex, Morozov-SH y Arden-SL, el subtraje TCS-4 y sus mochilas), tres cascos Siebe y varias prendas.
+- **Capacidad de carga corregida en 449 fichas** de armaduras, mochilas y ropa: el texto original del juego ponía cifras equivocadas, como «8.0 µSCU» en un pecho en el que caben 10.500. Ahora la ficha dice lo mismo que el inventario.
+- **«Compatibilidad con pechera»** escrita siempre igual en todas las mochilas (había siete formas distintas).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.147
+
 ## v1.39.6 — 2026-12-24
 
 Las cifras de las armas de mano, calculadas de nuevo con los datos del juego, y muchas frases que decían otra cosa distinta al original.

@@ -16,7 +16,7 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 ## Versión actual
 
 - **LIVE — Alpha 5.0** (build 13486822): parche completo en español desde el día de su salida, traducido desde su primer build de pruebas
-- Última release: **v1.39.6** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
+- Última release: **v1.39.7** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
 
@@ -58,12 +58,12 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 
 | Capa | Contenido | Claves |
 |---|---|---|
-| Traducción al español | Todas las claves del juego, traducidas y mantenidas de forma independiente sobre una base evolutiva propia (origen: comunidad Thord82, hoy auditada al completo) | 95.114 |
+| Traducción al español | Todas las claves del juego, traducidas y mantenidas de forma independiente sobre una base evolutiva propia (origen: comunidad Thord82, hoy auditada al completo) | 95.147 |
 | Misiones — planos | Títulos con `[BP]` (360, de ellos 22 condicionales `[BP]*` con línea «Condición:») + listas «[Posibles Planos]» (373, con la zona hasta el planeta y los planos por tipo de componente) | 733 |
 | Misiones — reputación y eventos | Bloque Reputación (932) + bloque Escenario en eventos dinámicos (104) + enemigos, naves y nave a proteger en todas las misiones con combate de naves (con piloto de élite en las de mercenario) | 1.036 |
 | Transporte y sustancias ilegales | Títulos de carga compactos con rango y tipo de ruta (4) + marca `[!]` en drogas (8) | 12 |
 | Armas FPS | Descripciones con stats y modos de disparo reales: DPS, Alpha, velocidad, caída de daño, todos los modos, giro previo de las rotativas | 387 |
-| Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.252 piezas con Peso/Stun/Impacto y 1.237 con tolerancia a fuerza G | 2.291 |
+| Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.276 piezas con Peso/Stun/Impacto y 1.261 con tolerancia a fuerza G | 2.323 |
 | Armas de nave | Descripciones con el bloque completo de stats (DPS, Alpha, RPM, penetración, capacitor, masa…) | 138 |
 | Componentes de nave | Prefijo clase\|tamaño\|grado en el nombre + stats por tipo en la descripción | 397 |
 | Misiles y bombas | Prefijo de tracking `IR`/`EM`/`CS` en misiles (137) + tamaño `B#` en bombas (6) | 143 |
@@ -71,7 +71,7 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 | Fabricación en materiales | Bloque "Fabricación" en minerales y materiales (refinado y en bruto) | 50 |
 | Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 23.870 |
 
-**Total: 95 114 claves en LIVE (5.0, build 13486822). La 5.0, traducida desde su primer build de pruebas, llega a LIVE completa en español desde el día de su salida**
+**Total: 95 147 claves en LIVE (5.0, build 13486822). La 5.0, traducida desde su primer build de pruebas, llega a LIVE completa en español desde el día de su salida**
 
 ## Guía de formatos
 
