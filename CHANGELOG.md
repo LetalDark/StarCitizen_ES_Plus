@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.39.8 — 2026-12-31
+
+La misma cosa, siempre con el mismo nombre: 845 textos repasados.
+
+**Cambios (LIVE 5.0):**
+- **«Generador de energía»** en todo el juego: tipo de componente, huecos de la nave, avisos de cabina, fichas y planos. Antes convivían «planta», «núcleo» y «central» de energía.
+- **Bloqueo de los Nine Tails**: Crusader despliega «naves escáner» (unas veces eran «de exploración» y otras «de escaneo») y los objetivos hablan de «puntos a escanear». Las voces del comandante Herdsman ya se entienden: «Nave escáner derribada» en lugar de «Escaneando la nave hacia abajo».
+- **Quién te da el trabajo**: Lima Endicott firma como «Operadora principal», Foxwell como «Operador», y los guardias avisan por radio a la «Central».
+- **Contactos de misiones**: Pacheco dice que le han robado la mercancía (antes, que habían «impulsado su merchandising») y Ruto habla de «los Nine Tails», no de «el Nine Tails».
+- **Arena Commander**: en Sataball se marcan «goles» y se tira a «portería», no a «objetivos» y «metas»; los Aeros, siempre en plural.
+- **Huecos de la nave**: dos enfriadores que ponían «izquierdo» son el derecho.
+- Y otros detalles: «Spectrum» con su nombre, las firmas de Gloria Mesa y las cajas negras de Ruto.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.147
+
 ## v1.39.7 — 2026-12-26
 
 Mochilas, armaduras y ropa con su descripción y con la capacidad que tienen de verdad.
