@@ -16,7 +16,7 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 ## Versión actual
 
 - **LIVE — Alpha 5.0** (build 13486822): parche completo en español desde el día de su salida, traducido desde su primer build de pruebas
-- Última release: **v1.39.8** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
+- Última release: **v1.39.9** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
 
@@ -65,11 +65,11 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 | Armas FPS | Descripciones con stats y modos de disparo reales: DPS, Alpha, velocidad, caída de daño, todos los modos, giro previo de las rotativas | 387 |
 | Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.276 piezas con Peso/Stun/Impacto y 1.261 con tolerancia a fuerza G | 2.323 |
 | Armas de nave | Descripciones con el bloque completo de stats (DPS, Alpha, RPM, penetración, capacitor, masa…) | 138 |
-| Componentes de nave | Prefijo clase\|tamaño\|grado en el nombre + stats por tipo en la descripción | 397 |
+| Componentes de nave | Prefijo clase\|tamaño\|grado en el nombre + stats por tipo en la descripción | 398 |
 | Misiles y bombas | Prefijo de tracking `IR`/`EM`/`CS` en misiles (137) + tamaño `B#` en bombas (6) | 143 |
 | Minería | Nombres abreviados del HUD y compendio del diario reorganizado por rareza | 40 |
 | Fabricación en materiales | Bloque "Fabricación" en minerales y materiales (refinado y en bruto) | 50 |
-| Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 24.214 |
+| Correcciones manuales | Registro vivo de la auditoría de la traducción heredada (tildes sistemáticas incluidas) y de los reportes de la comunidad | 24.215 |
 
 **Total: 95 147 claves en LIVE (5.0, build 13486822). La 5.0, traducida desde su primer build de pruebas, llega a LIVE completa en español desde el día de su salida**
 
@@ -102,11 +102,11 @@ EM/Seg: 496 | EM Decay: 0.15
 
 **Quantum Drive:**
 ```
-Vel: 324 Mm/s | Consumo: 0.024
-Carga: 6s | Enfriamiento: 22.86s
+Vel: 264.15 Mm/s | Consumo: 0.024
+Carga: 5.4s | Enfriamiento: 10.4s
 Disto: 7K | Disipa: 466.67/s
 440 kg | HP: 840 | EM: 26300 | Energía: 4
-[Eficiencia/tanque] 1.65 SCU: 1.2 | 5.6 SCU: 4.2
+[Eficiencia/tanque] 4.1 SCU: 2.5 | 9.9 SCU: 6.1
 ```
 
 **Shield:**

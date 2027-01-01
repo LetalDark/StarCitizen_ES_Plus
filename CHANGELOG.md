@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.39.9 — 2027-01-01
+
+La eficiencia de los motores cuánticos, con los tanques de verdad de la 5.0.
+
+**Cambios (LIVE 5.0):**
+- **«[Eficiencia/tanque]» corregida en las 71 fichas de motor cuántico**: las cifras eran de un parche antiguo. Ahora usan el tanque más pequeño y el más grande de las naves de cada talla: de 0,6 a 1,7 SCU en la talla 1, de 4,1 a 9,9 en la 2, de 17,3 a 21,9 en la 3 y de 31,5 a 62,5 en la 4.
+- **Misil Thunderbolt III-G**: su nombre y su ficha dicen que busca el blanco por sección transversal («CS»), no por señal electromagnética.
+- **Radar Pelerous**: lleva la misma etiqueta que los demás componentes, «[SIG|1|A]».
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.147
+
 ## v1.39.8 — 2026-12-31
 
 La misma cosa, siempre con el mismo nombre: 845 textos repasados.
