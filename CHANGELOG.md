@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.39.10 — 2027-01-01
+
+La dispersión de los cañones, como la aplica el juego.
+
+**Cambios (LIVE 5.0):**
+- **Dispersión de cuatro cañones corregida**: «Vera Compensator1» (primer disparo y por disparo, −35 %) y «Escalate Stabilizer2» (por disparo, +20 %) no la decían; en «Vera Compensator3» sube la máxima un 10 % y bajan un 10 % la mínima, la del primer disparo y la de cada disparo; y en «Stoic Suppressor3» el −50 % es solo de la máxima.
+- **Generadores Helios IP-10, IP-20 e IP-30**: su etiqueta dice «IND» (industrial), no «MIL».
+- **Módulos de salto Explorer, Excelsior y Exodus**: llevan la etiqueta de clase, talla y grado, como los demás componentes.
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.147
+
 ## v1.39.9 — 2027-01-01
 
 La eficiencia de los motores cuánticos, con los tanques de verdad de la 5.0.

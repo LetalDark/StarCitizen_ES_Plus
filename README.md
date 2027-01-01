@@ -16,7 +16,7 @@ Traducción al español de Star Citizen, actualizada en cada parche del juego (c
 ## Versión actual
 
 - **LIVE — Alpha 5.0** (build 13486822): parche completo en español desde el día de su salida, traducido desde su primer build de pruebas
-- Última release: **v1.39.9** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
+- Última release: **v1.39.10** — todas las novedades, versión a versión, en el [CHANGELOG](CHANGELOG.md)
 
 ## Instalación — cómo poner Star Citizen en español
 
@@ -65,7 +65,7 @@ Recuentos hechos sobre el archivo real del canal LIVE:
 | Armas FPS | Descripciones con stats y modos de disparo reales: DPS, Alpha, velocidad, caída de daño, todos los modos, giro previo de las rotativas | 387 |
 | Armaduras, ropa y equipo | Claves con la masa real del objeto; incluye 1.276 piezas con Peso/Stun/Impacto y 1.261 con tolerancia a fuerza G | 2.323 |
 | Armas de nave | Descripciones con el bloque completo de stats (DPS, Alpha, RPM, penetración, capacitor, masa…) | 138 |
-| Componentes de nave | Prefijo clase\|tamaño\|grado en el nombre + stats por tipo en la descripción | 398 |
+| Componentes de nave | Prefijo clase\|tamaño\|grado en el nombre + stats por tipo en la descripción | 401 |
 | Misiles y bombas | Prefijo de tracking `IR`/`EM`/`CS` en misiles (137) + tamaño `B#` en bombas (6) | 143 |
 | Minería | Nombres abreviados del HUD y compendio del diario reorganizado por rareza | 40 |
 | Fabricación en materiales | Bloque "Fabricación" en minerales y materiales (refinado y en bruto) | 50 |
