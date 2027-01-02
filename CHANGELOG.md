@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.39.11 — 2027-01-02
+
+Casi 2.000 textos con sus tildes, y qué se fabrica con cada material, con más detalle.
+
+**Cambios (LIVE 5.0):**
+- **1.994 textos con las tildes que faltaban**: «está», «estás», «área», «sé» y verbos en pasado, sobre todo en los diálogos.
+- **«Fabricación» de los materiales, corregida**: la clase de los componentes es la que dice el juego, y cada tipo de arma lleva su munición. Los cargadores ya no cuentan como armas.
+- **Rayos tractores y accesorios de armas FPS en «Fabricación»**: el cuarzo, por ejemplo, dice que sirve para miras, linternas y punteros láser. Afecta a cobre, hierro, agricium, dolivina, hephaestanite, tungsteno y cuarzo.
+- **Más de 40 frases corregidas**: avisos al morir con delitos, que ahora tratan de tú, comentarios de Parr, Ruto, Darneely y de los pilotos, el tutorial y un contrato de Hurston («CONTRATO URGENTE»).
+
+**Estadísticas:**
+- Claves en global.ini: LIVE 95.147
+
 ## v1.39.10 — 2027-01-01
 
 La dispersión de los cañones, como la aplica el juego.
